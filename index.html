@@ -1,187 +1,60 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TwinBown Gallery</title>
+<div class="right">
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
+<h3>📋 بيانات الطالب (Data Siswa)</h3>
+<hr>
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow:hidden;
-    background:linear-gradient(135deg,#1e3c72,#2a5298,#6a11cb,#2575fc);
-    background-size:400% 400%;
-    animation:bg 12s ease infinite;
-}
+<p>
+<b>الاسْمُ</b><br>
+<small>Nama Lengkap</small><br>
+Wisnu Mahindra Kurniawan
+</p>
 
-@keyframes bg{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
+<p>
+<b>الْمَدْرَسَةُ</b><br>
+<small>Sekolah</small><br>
+MA Manzilul Ulum
+</p>
 
-/* Motif Lingkaran */
-body::before,
-body::after{
-    content:"";
-    position:absolute;
-    border-radius:50%;
-    filter:blur(30px);
-}
+<p>
+<b>الْمَادَّةُ الدِّرَاسِيَّةُ</b><br>
+<small>Mata Pelajaran</small><br>
+Bahasa Arab
+</p>
 
-body::before{
-    width:350px;
-    height:350px;
-    background:#00e5ff55;
-    top:-80px;
-    left:-80px;
-}
+<hr>
 
-body::after{
-    width:300px;
-    height:300px;
-    background:#ff00aa55;
-    bottom:-70px;
-    right:-70px;
-}
+<div class="arab">
 
-.card{
-    width:380px;
-    padding:30px;
-    border-radius:25px;
-    background:rgba(255,255,255,.15);
-    backdrop-filter:blur(20px);
-    border:1px solid rgba(255,255,255,.25);
-    text-align:center;
-    color:white;
-    box-shadow:0 15px 40px rgba(0,0,0,.4);
-}
+<b>الاسْمُ :</b><br>
+وِسْنُو مَاهِينْدْرَا كُرْنِيَاوَان
+<br><small>Wisnu Mahindra Kurniawan</small>
 
-.logo{
-    font-size:45px;
-}
+<br><br>
 
-h1{
-    margin-top:10px;
-}
+<b>الْمَدْرَسَةُ :</b><br>
+مَعْهَدُ مَنْزِلُ الْعُلُومِ
+<br><small>MA Manzilul Ulum</small>
 
-p{
-    opacity:.8;
-    margin:15px 0;
-}
+<br><br>
 
-input{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    outline:none;
-    margin-top:10px;
-    font-size:16px;
-}
+<b>الْمَادَّةُ الدِّرَاسِيَّةُ :</b><br>
+اللُّغَةُ الْعَرَبِيَّةُ
+<br><small>Bahasa Arab</small>
 
-button{
-    width:100%;
-    margin-top:18px;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    background:linear-gradient(45deg,#00d2ff,#3a7bd5);
-    color:white;
-    font-size:17px;
-    cursor:pointer;
-    transition:.3s;
-}
+<br><br>
 
-button:hover{
-    transform:scale(1.05);
-}
+<b>مَكَانُ السَّكَنِ :</b><br>
+بَكَلَانْ كْرَابْيَاكْ
+<br><small>Bakalan Krapyak</small>
 
-#gallery{
-    display:none;
-}
+<br><br>
 
-img{
-    width:100%;
-    border-radius:18px;
-    margin:20px 0;
-    box-shadow:0 0 25px rgba(255,255,255,.3);
-}
-
-.quality button{
-    width:48%;
-    margin:5px 1%;
-}
-</style>
-</head>
-
-<body>
-
-<div class="card" id="login">
-
-<div class="logo">📸</div>
-
-<h1>TwinBown Gallery</h1>
-
-<p>Masukkan nama untuk menemukan foto.</p>
-
-<input type="text" id="nama" placeholder="Masukkan Nama">
-
-<button onclick="login()">Masuk</button>
+<b>الهِوَايَةُ :</b><br>
+لَعِبُ الأَلْعَابِ وَكُرَةُ الرِّيْشَةِ
+<br><small>Bermain game dan badminton</small>
 
 </div>
 
-<div class="card" id="gallery">
-
-<h2 id="judul"></h2>
-
-<img id="foto" src="1080p.jpg">
-
-<div class="quality">
-<button onclick="ganti('140p.jpg')">140p</button>
-<button onclick="ganti('240p.jpg')">240p</button>
-<button onclick="ganti('720p.jpg')">720p</button>
-<button onclick="ganti('1080p.jpg')">1080p</button>
-</div>
-
-<button onclick="kembali()">Kembali</button>
+<button onclick="kembali()">Keluar</button>
 
 </div>
-
-<script>
-function login(){
-let nama=document.getElementById("nama").value;
-
-if(nama==""){
-alert("Masukkan nama!");
-return;
-}
-
-document.getElementById("judul").innerHTML="Halo, "+nama;
-
-document.getElementById("login").style.display="none";
-document.getElementById("gallery").style.display="block";
-}
-
-function ganti(file){
-document.getElementById("foto").src=file;
-}
-
-function kembali(){
-document.getElementById("gallery").style.display="none";
-document.getElementById("login").style.display="block";
-}
-</script>
-
-</body>
-</html>
