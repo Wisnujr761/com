@@ -1,60 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TwinBown Bahasa Arab</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#0b5d3f,#11795d,#0d3d30);color:#fff}
+.wrap{max-width:1000px;margin:30px auto;padding:20px}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:24px;border-radius:20px}
+#gallery{display:none}.content{display:flex;gap:20px;flex-wrap:wrap}.left,.right{flex:1}
+img{width:100%;border-radius:12px;border:3px solid gold}
+input,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:none}
+button{background:linear-gradient(90deg,#d4af37,#ffd54f);font-weight:bold}
+.arab{direction:rtl;text-align:right;line-height:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card" id="login">
+<h1>🕌 TwinBown Bahasa Arab</h1>
+<p>اللُّغَةُ الْعَرَبِيَّةُ</p>
+<input id="nama" placeholder="Nama Lengkap">
+<button onclick="masuk()">Masuk</button>
+</div>
+<div class="card" id="gallery">
+<h2 id="judul"></h2>
+<div class="content">
+<div class="left">
+<img id="foto" src="1080p.jpg">
+<button onclick="ubah('140p.jpg')">140p</button>
+<button onclick="ubah('240p.jpg')">240p</button>
+<button onclick="ubah('720p.jpg')">720p</button>
+<button onclick="ubah('1080p.jpg')">1080p</button>
+</div>
 <div class="right">
-
-<h3>📋 بيانات الطالب (Data Siswa)</h3>
-<hr>
-
-<p>
-<b>الاسْمُ</b><br>
-<small>Nama Lengkap</small><br>
-Wisnu Mahindra Kurniawan
-</p>
-
-<p>
-<b>الْمَدْرَسَةُ</b><br>
-<small>Sekolah</small><br>
-MA Manzilul Ulum
-</p>
-
-<p>
-<b>الْمَادَّةُ الدِّرَاسِيَّةُ</b><br>
-<small>Mata Pelajaran</small><br>
-Bahasa Arab
-</p>
-
-<hr>
-
 <div class="arab">
-
-<b>الاسْمُ :</b><br>
-وِسْنُو مَاهِينْدْرَا كُرْنِيَاوَان
-<br><small>Wisnu Mahindra Kurniawan</small>
-
-<br><br>
-
-<b>الْمَدْرَسَةُ :</b><br>
-مَعْهَدُ مَنْزِلُ الْعُلُومِ
-<br><small>MA Manzilul Ulum</small>
-
-<br><br>
-
-<b>الْمَادَّةُ الدِّرَاسِيَّةُ :</b><br>
-اللُّغَةُ الْعَرَبِيَّةُ
-<br><small>Bahasa Arab</small>
-
-<br><br>
-
-<b>مَكَانُ السَّكَنِ :</b><br>
-بَكَلَانْ كْرَابْيَاكْ
-<br><small>Bakalan Krapyak</small>
-
-<br><br>
-
-<b>الهِوَايَةُ :</b><br>
-لَعِبُ الأَلْعَابِ وَكُرَةُ الرِّيْشَةِ
-<br><small>Bermain game dan badminton</small>
-
+<b>الاسْمُ:</b><br>وِسْنُو مَاهِينْدْرَا كُرْنِيَاوَان<br><small>Wisnu Mahindra Kurniawan</small><br><br>
+<b>الْمَدْرَسَةُ:</b><br>مَعْهَدُ مَنْزِلُ الْعُلُومِ<br><small>MA Manzilul Ulum</small><br><br>
+<b>الْمَادَّةُ الدِّرَاسِيَّةُ:</b><br>اللُّغَةُ الْعَرَبِيَّةُ<br><small>Bahasa Arab</small><br><br>
+<b>مَكَانُ السَّكَنِ:</b><br>بَكَلَانْ كْرَابْيَاكْ<br><small>Bakalan Krapyak</small><br><br>
+<b>الهِوَايَةُ:</b><br>لَعِبُ الأَلْعَابِ وَكُرَةُ الرِّيْشَةِ<br><small>Bermain game dan badminton</small>
 </div>
-
-<button onclick="kembali()">Keluar</button>
-
-</div>
+<button onclick="keluar()">Keluar</button>
+</div></div></div></div>
+<script>
+function masuk(){const n=document.getElementById('nama').value.trim().toLowerCase();if(n!=='wisnu mahindra kurniawan'){alert('Nama tidak ditemukan!');return;}login.style.display='none';gallery.style.display='block';judul.innerText='Selamat Datang, Wisnu Mahindra Kurniawan';}
+function ubah(f){foto.src=f}
+function keluar(){gallery.style.display='none';login.style.display='block';nama.value=''}
+</script>
+</body></html>
